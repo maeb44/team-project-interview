@@ -1,8 +1,7 @@
 import { renderPokemon } from './pokemonPage/pokemonContent/pokemonArrayDiv/pokemonArrayDiv';
 import { pokemonPage } from './pokemonPage/pokemonPage';
 
-export const app = (props: { page: number; limit: number } = { page: 1, limit: 21 }): void => {
-  console.info('app render', props.page, props.limit);
+export const app = (): void => {
   const selector = '#app';
   const div = document.querySelector(selector);
   if (!div) {
@@ -11,7 +10,7 @@ export const app = (props: { page: number; limit: number } = { page: 1, limit: 2
   }
 
   div.replaceChildren();
-  div.appendChild(pokemonPage(props));
+  div.appendChild(pokemonPage());
 
   renderPokemon();
 };

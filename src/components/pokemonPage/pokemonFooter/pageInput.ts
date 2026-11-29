@@ -22,12 +22,11 @@ export const pageInput = (): HTMLDivElement => {
   input.setAttribute('max', `${max}`);
   input.setAttribute('value', `${currentPage}`);
 
-  const limit = getLimit();
   input.addEventListener('change', () => {
     const value = Number(input.value);
     if (value > max || value < min) return;
     updateUrl(value);
-    app({ limit, page: currentPage });
+    app();
   });
 
   const div = document.createElement('div');

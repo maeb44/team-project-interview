@@ -4,11 +4,11 @@ import { getLimit, limitInput } from './limitInput';
 import { getPage, pageInput } from './pageInput';
 import { getPaginationLastPage } from '../../../utils/pagination/getPaginationLastPage';
 
-export const pokemonFooter = (props: { page: number; limit: number }): HTMLDivElement => {
+export const pokemonFooter = (): HTMLDivElement => {
   const div = document.createElement('div');
   div.classList.add('pokemon_footer');
-  div.appendChild(limitInput(props.limit));
-  div.appendChild(pageInput(props.page));
+  div.appendChild(limitInput());
+  div.appendChild(pageInput());
   div.appendChild(pokemonFooterStatus());
   return div;
 };

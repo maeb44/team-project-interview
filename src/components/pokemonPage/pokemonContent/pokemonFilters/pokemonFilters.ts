@@ -1,5 +1,6 @@
 import { state } from '../../../../state';
 import type { Category } from '../../../../types';
+import { updateUrl } from '../../../../utils/pagination/updateUrl';
 import { renderPokemon } from '../pokemonArrayDiv/pokemonArrayDiv';
 import './pokemonFilters.css';
 import { onChange } from './pokemonFiltersListener';
@@ -61,7 +62,7 @@ export const pokemonFilters = (): HTMLDivElement => {
       <label for="filter-min-defense">Defense:</label>
       <div>
         <input id="filter-min-defense" type="number" min="0" name="defense-min" value="${filters.defense?.min ?? ''}" placeholder="min">
-        <input type="number" min="0" name="defense-max" value="${filters.defense?.min ?? ''}" placeholder="∞">
+        <input type="number" min="0" name="defense-max" value="${filters.defense?.max ?? ''}" placeholder="∞">
       </div>
     </div>
 
@@ -69,7 +70,7 @@ export const pokemonFilters = (): HTMLDivElement => {
       <label for="filter-min-special-attack">Special Attack:</label>
       <div>
         <input id="filter-min-special-attack" type="number" min="0" name="specialAttack-min" value="${filters.specAttack?.min ?? ''}" placeholder="min">
-        <input type="number" min="0" name="specialAttack-max" value="${filters.specAttack?.min ?? ''}" placeholder="∞">
+        <input type="number" min="0" name="specialAttack-max" value="${filters.specAttack?.max ?? ''}" placeholder="∞">
       </div>
     </div>
 
@@ -77,7 +78,7 @@ export const pokemonFilters = (): HTMLDivElement => {
       <label for="filter-min-special-defense">Special Defense:</label>
       <div>
         <input id="filter-min-special-defense" type="number" min="0" name="specialDefense-min" value="${filters.specDefense?.min ?? ''}" placeholder="min">
-        <input type="number" min="0" name="specialDefense-max" value="${filters.specDefense?.min ?? ''}" placeholder="∞">
+        <input type="number" min="0" name="specialDefense-max" value="${filters.specDefense?.max ?? ''}" placeholder="∞">
       </div>
     </div>
 
@@ -85,7 +86,7 @@ export const pokemonFilters = (): HTMLDivElement => {
       <label for="filter-min-speed">Speed:</label>
       <div>
         <input id="filter-min-speed" type="number" min="0" name="speed-min" value="${filters.speed?.min ?? ''}" placeholder="min">
-        <input type="number" min="0" name="speed-max" value="${filters.speed?.min ?? ''}" placeholder="∞">
+        <input type="number" min="0" name="speed-max" value="${filters.speed?.max ?? ''}" placeholder="∞">
       </div>
     </div>
 
@@ -108,13 +109,15 @@ export const pokemonFilters = (): HTMLDivElement => {
     const value = target.value.trim();
     const name = target.name;
 
+    target.value = String(+target.value);
+
     if (name.includes('min') && value === '') {
       target.value = '0';
     }
     if (name.includes('max') && value === '') {
       target.value = '1000';
     }
-
+    updateUrl(1);
     onChange(name, target.value);
     renderPokemon();
   });

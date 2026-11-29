@@ -1,6 +1,5 @@
 import { updateUrl } from '../../../utils/pagination/updateUrl';
 import { app } from '../../app';
-import { getPage } from './pageInput';
 
 export const limitInput = (): HTMLDivElement => {
   const inputId = 'limit';
@@ -20,12 +19,11 @@ export const limitInput = (): HTMLDivElement => {
   input.setAttribute('max', `${max}`);
   input.setAttribute('value', `${currentLimit}`);
 
-  const page = getPage();
   input.addEventListener('change', () => {
     const value = Number(input.value);
     if (value > max || value < min) return;
     updateUrl(undefined, value);
-    app({ limit: currentLimit, page });
+    app();
   });
 
   const div = document.createElement('div');
