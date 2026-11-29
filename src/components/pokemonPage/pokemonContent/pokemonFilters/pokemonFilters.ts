@@ -1,6 +1,7 @@
 import { state } from '../../../../state';
 import type { Category } from '../../../../types';
 import { updateUrl } from '../../../../utils/pagination/updateUrl';
+import { rebuildFooter } from '../../pokemonFooter/pokemonFooter';
 import { renderPokemon } from '../pokemonArrayDiv/pokemonArrayDiv';
 import './pokemonFilters.css';
 import { onChange } from './pokemonFiltersListener';
@@ -120,6 +121,7 @@ export const pokemonFilters = (): HTMLDivElement => {
     updateUrl(1);
     onChange(name, target.value);
     renderPokemon();
+    rebuildFooter();
   });
   return div;
 };
