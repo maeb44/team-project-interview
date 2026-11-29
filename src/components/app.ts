@@ -1,3 +1,4 @@
+import { createHeader } from './header/header';
 import { renderPokemon } from './pokemonPage/pokemonContent/pokemonArrayDiv/pokemonArrayDiv';
 import { pokemonPage } from './pokemonPage/pokemonPage';
 
@@ -10,6 +11,7 @@ export const app = (): void => {
   }
 
   div.replaceChildren();
+  div.appendChild(createHeader());
   div.appendChild(pokemonPage());
 
   renderPokemon();
