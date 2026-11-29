@@ -35,6 +35,7 @@
 .pokemon_filters__range_block input {
   border: 1px solid #06c;
   padding: 8px;
+  width: 100%;
   border-radius: 8px;
 }
 .pokemon_array__type {

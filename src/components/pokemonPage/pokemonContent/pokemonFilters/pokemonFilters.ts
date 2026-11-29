@@ -1,6 +1,7 @@
 import { state } from '../../../../state';
 import type { Category } from '../../../../types';
 import './pokemonFilters.css';
+import { onChange } from './pokemonFiltersListener';
 
 const types: Category[] = [
   'grass',
@@ -25,70 +26,85 @@ const types: Category[] = [
 
 export const pokemonFilters = (): HTMLDivElement => {
   const div = document.createElement('div');
-  const filters = state.filters;
+  const { filters } = state;
+
+  const activeTypes = filters.filterTypes ?? [];
+
   div.classList.add('pokemon_filters');
 
   div.innerHTML = `
-  <div class="pokemon_filters__range_block">
-    <label>Name:</label>
-    <div>
-      <input type="search" name="name" style="width: 100%;" value="${filters.name ?? ''}">
+    <div class="pokemon_filters__range_block">
+      <label for="filter-name">Name:</label>
+      <div>
+        <input id="filter-name" type="search" name="name" value="${filters.name ?? ''}">
+      </div>
     </div>
-  </div>
-  <div class="pokemon_filters__range_block">
-    <label>HP:</label>
-    <div>
-      <input type="number" min="0" name="min_hp" value="${filters.hp.min ?? 0}">
-      <input type="number" min="0" name="max_hp" value="${filters.hp.max ?? ''}">
+
+    <div class="pokemon_filters__range_block">
+      <label for="filter-min-hp">HP:</label>
+      <div>
+        <input id="filter-min-hp" type="number" min="0" name="hp-min" value="${filters.hp?.min ?? ''}" placeholder="min">
+        <input type="number" min="0" name="hp-max" placeholder="∞">
+      </div>
     </div>
-  </div>
-  <div class="pokemon_filters__range_block">
-    <label>Attack:</label>
-    <div>
-      <input type="number" min="0" name="min_attack" value="${filters.attack.min ?? 0}">
-      <input type="number" min="0" name="max_attack" value="${filters.attack.max ?? ''}">
+
+    <div class="pokemon_filters__range_block">
+      <label for="filter-min-attack">Attack:</label>
+      <div>
+        <input id="filter-min-attack" type="number" min="0" name="attack-min" value="${filters.attack?.min ?? ''}" placeholder="min">
+        <input type="number" min="0" name="attack-max" placeholder="∞">
+      </div>
     </div>
-  </div>
-  <div class="pokemon_filters__range_block">
-    <label>Defense:</label>
-    <div>
-      <input type="number" min="0" name="min_defense" value="${filters.defense.min ?? 0}">
-      <input type="number" min="0" name="max_defense" value="${filters.defense.max ?? ''}">
+
+    <div class="pokemon_filters__range_block">
+      <label for="filter-min-defense">Defense:</label>
+      <div>
+        <input id="filter-min-defense" type="number" min="0" name="defense-min" value="${filters.defense?.min ?? ''}" placeholder="min">
+        <input type="number" min="0" name="defense-max" placeholder="∞">
+      </div>
     </div>
-  </div>
-  <div class="pokemon_filters__range_block">
-    <label>Special Attack:</label>
-    <div>
-      <input type="number" min="0" name="min_specialAttack" value="${filters.specAttack.min ?? 0}">
-      <input type="number" min="0" name="max_specialAttack" value="${filters.specAttack.max ?? ''}">
+
+    <div class="pokemon_filters__range_block">
+      <label for="filter-min-special-attack">Special Attack:</label>
+      <div>
+        <input id="filter-min-special-attack" type="number" min="0" name="specialAttack-min" value="${filters.specAttack?.min ?? ''}" placeholder="min">
+        <input type="number" min="0" name="specialAttack-max" placeholder="∞">
+      </div>
     </div>
-  </div>
-  <div class="pokemon_filters__range_block">
-    <label>Special Defense:</label>
-    <div>
-      <input type="number" min="0" name="min_specialDefense" value="${filters.specDefense.min ?? 0}">
-      <input type="number" min="0" name="max_specialDefense" value="${filters.specDefense.max ?? ''}">
+
+    <div class="pokemon_filters__range_block">
+      <label for="filter-min-special-defense">Special Defense:</label>
+      <div>
+        <input id="filter-min-special-defense" type="number" min="0" name="specialDefense-min" value="${filters.specDefense?.min ?? ''}" placeholder="min">
+        <input type="number" min="0" name="specialDefense-max" placeholder="∞">
+      </div>
     </div>
-  </div>
-  <div class="pokemon_filters__range_block">
-    <label>Speed:</label>
-    <div>
-      <input type="number" min="0" name="min_speed" value="${filters.speed.min ?? 0}">
-      <input type="number" min="0" name="max_speed" value="${filters.speed.max ?? ''}">
+
+    <div class="pokemon_filters__range_block">
+      <label for="filter-min-speed">Speed:</label>
+      <div>
+        <input id="filter-min-speed" type="number" min="0" name="speed-min" value="${filters.speed?.min ?? ''}" placeholder="min">
+        <input type="number" min="0" name="speed-max" placeholder="∞">
+      </div>
     </div>
-  </div>
-	<div class="pokemon_filters__types_block">
-		${types
-      .map((t) => {
-        const active = filters.filterTypes.includes(t);
-        return `<button
-					type="button"
-					class="pokemon_array__type pokemon_array__type--${t}${active ? ' is-active' : ''}"
-					data-type="${t}"
-				>${t}</button>`;
-      })
-      .join('')}
-	</div>
-`;
+
+    <div class="pokemon_filters__types_block">
+      ${types
+        .map((t) => {
+          const active = activeTypes.includes(t);
+          return `<button
+            type="button"
+            class="pokemon_array__type pokemon_array__type--${t}${active ? ' is-active' : ''}"
+            data-type="${t}"
+          >${t}</button>`;
+        })
+        .join('')}
+    </div>
+  `;
+  div.addEventListener('change', (e) => {
+    const target = e.target;
+    if (!(target instanceof HTMLInputElement)) return;
+    onChange(target.name, target.value);
+  });
   return div;
 };
