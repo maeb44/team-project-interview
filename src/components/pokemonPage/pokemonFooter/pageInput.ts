@@ -8,7 +8,7 @@ export const pageInput = (): HTMLDivElement => {
   const inputId = 'page';
 
   const currentPage = getPage();
-  const max = 100;
+  const max = 1347;
   const min = 1;
 
   const label = document.createElement('label');
