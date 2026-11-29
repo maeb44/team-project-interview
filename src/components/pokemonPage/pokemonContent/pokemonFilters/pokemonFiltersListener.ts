@@ -12,9 +12,7 @@ export function onChange(filterName: string, value: string) {
   if (pos !== 'min' && pos !== 'max') return;
 
   const n = value.trim() === '' ? 0 : Number(value);
-  if (pos === 'max' && n === 0) {
-    console.log(n);
-  }
+
   const f = state.filters;
 
   switch (key) {
@@ -60,5 +58,4 @@ export function onClick(type: Category) {
     filterTypes.push(type);
   }
   state.filters.filterTypes = filterTypes;
-  console.log(state.filters.filterTypes);
 }
