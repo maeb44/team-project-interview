@@ -27,6 +27,7 @@
   justify-content: flex-start;
   gap: 4px;
   padding: 8px;
+  padding-top: 20px;
   border: 1px solid var(--type-color);
   border-radius: 8px;
   background: linear-gradient(
@@ -159,6 +160,7 @@
 @media (min-width: 1024px) {
   .pokemon_array__element {
     padding: 10px;
+    padding-top: 20px;
     gap: 6px;
   }
 
