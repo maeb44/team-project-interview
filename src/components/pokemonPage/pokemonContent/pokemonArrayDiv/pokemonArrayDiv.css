@@ -1,11 +1,13 @@
 .pokemon_array {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  justify-content: space-between;
+  gap: 20px;
+  justify-content: flex-start;
   align-items: center;
-
   overflow-y: scroll;
+  scrollbar-width: none;
+
+  -ms-overflow-style: none;
 }
 
 .pokemon_array__element {
@@ -13,9 +15,12 @@
   --type-color-soft: #eef4ff;
   --type-color-2: var(--type-color);
 
+  flex: 1;
   position: relative;
   width: 200px;
   display: flex;
+  align-items: center;
+  justify-content: center;
   flex-direction: column;
   gap: 2px;
   border: 1px solid var(--type-color);
