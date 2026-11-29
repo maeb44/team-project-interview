@@ -1,6 +1,7 @@
 import { createHeader } from './header/header';
 import { renderPokemon } from './pokemonPage/pokemonContent/pokemonArrayDiv/pokemonArrayDiv';
 import { pokemonPage } from './pokemonPage/pokemonPage';
+import { createAboutPage } from './about/createAboutPage';
 
 export const app = (): void => {
   const selector = '#app';
@@ -26,8 +27,7 @@ export const app = (): void => {
       renderPokemon();
     }
     if (route === 'about') {
-      div.appendChild(pokemonPage());
-      renderPokemon();
+      div.appendChild(createAboutPage());
     }
     if (route === 'favorites') {
       div.appendChild(pokemonPage());
