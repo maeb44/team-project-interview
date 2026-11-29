@@ -6,19 +6,22 @@ export function onChange(filterName: string, value: string) {
     return;
   }
 
+  console.log(value);
   const [key, pos] = filterName.split('-') as [string, 'min' | 'max'];
 
   if (pos !== 'min' && pos !== 'max') return;
 
-  const n = value.trim() === '' ? undefined : Number(value);
-  if (n === undefined || !Number.isFinite(n)) return;
-
+  const n = value.trim() === '' ? 0 : Number(value);
+  if (pos === 'max' && n === 0) {
+    console.log(n);
+  }
   const f = state.filters;
 
   switch (key) {
     case 'hp':
       if (pos === 'min' && n > f.hp.max) return;
       if (pos === 'max' && n < f.hp.min) return;
+
       f.hp[pos] = n;
       break;
     case 'attack':

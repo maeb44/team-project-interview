@@ -6,11 +6,11 @@ export const state: State = {
   filters: {
     name: '',
     filterTypes: [],
-    hp: { min: 0, max: Infinity },
-    attack: { min: 0, max: Infinity },
-    defense: { min: 0, max: Infinity },
-    specAttack: { min: 0, max: Infinity },
-    specDefense: { min: 0, max: Infinity },
-    speed: { min: 0, max: Infinity },
+    hp: { min: 0, max: 1000 },
+    attack: { min: 0, max: 1000 },
+    defense: { min: 0, max: 1000 },
+    specAttack: { min: 0, max: 1000 },
+    specDefense: { min: 0, max: 1000 },
+    speed: { min: 0, max: 1000 },
   },
 };

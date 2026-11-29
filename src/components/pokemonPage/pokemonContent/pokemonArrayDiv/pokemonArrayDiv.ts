@@ -3,6 +3,8 @@ import pokemonArray from '../../../../data/pokemon.json';
 import { getLimit } from '../../pokemonFooter/limitInput';
 import { getPage } from '../../pokemonFooter/pageInput';
 import type { Pokemon } from '../../../../types';
+import { filterPokemon } from '../../../../utils/filterPokemon';
+import { state } from '../../../../state';
 
 export const pokemonArrayDiv = (): HTMLDivElement => {
   const div = document.createElement('div');
@@ -30,7 +32,7 @@ export const renderPokemon = (): void => {
 
   const start = (page - 1) * limit;
   const end = start + limit;
-  const array = pokemonArray.slice(start, end);
+  const array = filterPokemon(pokemonArray, state.filters).slice(start, end);
 
   const div = getPokemonArrayDiv();
   div.replaceChildren();
