@@ -9,14 +9,16 @@ export type Pokemon = {
   image: string;
   weight: number;
   height: number;
-  baseExperience: number;
-  types: Category[];
-  hp: number;
-  attack: number;
-  defense: number;
-  specialAttack: number;
-  specialDefense: number;
-  speed: number;
+  base_experience: number | null;
+  types: string[];
+  stats: {
+    HP: number;
+    Attack: number;
+    Defense: number;
+    'Special Attack': number;
+    'Special Defense': number;
+    Speed: number;
+  };
 };
 
 export type Filters = {
