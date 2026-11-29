@@ -1,5 +1,6 @@
 .pokemon_filters {
   overflow-y: scroll;
+  max-width: 370px;
   border: 1px solid #06c;
   border-radius: 8px;
   padding: 8px;
@@ -35,4 +36,34 @@
   border: 1px solid #06c;
   padding: 8px;
   border-radius: 8px;
+}
+.pokemon_array__type {
+  display: flex;
+  flex-wrap: wrap;
+}
+.pokemon_filters__types_block {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pokemon_filters__types_block .pokemon_array__type {
+  cursor: pointer;
+  opacity: 0.6;
+  transition:
+    opacity 0.15s ease,
+    transform 0.15s ease;
+  &:hover {
+    opacity: 1;
+    transform: scale(1.05);
+    outline: 2px solid #fff;
+    box-shadow: 0 0 0 2px #06c;
+  }
+}
+
+.pokemon_filters__types_block .pokemon_array__type.is-active {
+  opacity: 1;
+  transform: scale(1.05);
+  outline: 2px solid #fff;
+  box-shadow: 0 0 0 2px #06c;
 }
