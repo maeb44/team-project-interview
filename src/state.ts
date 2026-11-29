@@ -4,6 +4,7 @@ export const state: State = {
   favorites: [],
   category: [],
   filters: {
+    name: '',
     filterTypes: [],
     hp: { min: 0, max: Infinity },
     attack: { min: 0, max: Infinity },

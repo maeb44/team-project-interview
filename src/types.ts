@@ -23,6 +23,7 @@ export type Pokemon = {
 };
 
 export type Filters = {
+  name: string;
   filterTypes: Category[];
   hp: minMax;
   attack: minMax;
@@ -31,7 +32,7 @@ export type Filters = {
   specDefense: minMax;
   speed: minMax;
 };
-type minMax = {
+export type minMax = {
   min: number;
   max: number;
 };
