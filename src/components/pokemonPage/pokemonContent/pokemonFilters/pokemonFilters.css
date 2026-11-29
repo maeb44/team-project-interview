@@ -1,12 +1,15 @@
 .pokemon_filters {
-  width: 500px;
+  overflow-y: scroll;
   border: 1px solid #06c;
   border-radius: 8px;
   padding: 8px;
-
   display: flex;
   flex-direction: column;
   gap: 16px;
+  -ms-overflow-style: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
 }
 
 .pokemon_filters__range_block {
