@@ -1,5 +1,5 @@
 import { getLimit } from '../../components/pokemonPage/pokemonFooter/limitInput';
-import { getPage } from '../../components/pokemonPage/pokemonFooter/pageInput';
+import { getPage } from '../../components/pokemonPage/pokemonFooter/getPage';
 
 export function updateUrl(page: number = getPage(), limit: number = getLimit()) {
   const url = new URL(window.location.href);

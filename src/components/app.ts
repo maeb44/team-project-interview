@@ -1,4 +1,5 @@
 import { renderPokemon } from './pokemonPage/pokemonContent/pokemonArrayDiv/pokemonArrayDiv';
+import { rebuildFooter } from './pokemonPage/pokemonFooter/pokemonFooter';
 import { pokemonPage } from './pokemonPage/pokemonPage';
 
 export const app = (): void => {
@@ -13,4 +14,5 @@ export const app = (): void => {
   div.appendChild(pokemonPage());
 
   renderPokemon();
+  rebuildFooter();
 };
