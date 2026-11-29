@@ -17,7 +17,7 @@ export const pokemonFooter = (): HTMLDivElement => {
 
 const pokemonFooterStatus = (): HTMLDivElement => {
   const limit = getLimit();
-  const itemsCount = pokemonArray.length;
+  const itemsCount = filterPokemon(pokemonArray, state.filters).length;
   const lastPage = getPaginationLastPage(limit, itemsCount);
   const page = getPage();
 

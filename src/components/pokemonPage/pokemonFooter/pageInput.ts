@@ -3,6 +3,8 @@ import { getLimit } from './limitInput';
 import pokemonArray from '../../../data/pokemon.json';
 import { app } from '../../app';
 import { updateUrl } from '../../../utils/pagination/updateUrl';
+import { filterPokemon } from '../../../utils/filterPokemon';
+import { state } from '../../../state';
 
 export const pageInput = (): HTMLDivElement => {
   const inputId = 'page';
@@ -41,7 +43,7 @@ export const getPage = (): number => {
   const page = Number(params.get('page')) || 1;
 
   const limit = getLimit();
-  const itemsCount: number = pokemonArray.length;
+  const itemsCount: number = filterPokemon(pokemonArray, state.filters).length;
   const lastPage = getPaginationLastPage(limit, itemsCount);
 
   if (page <= 0 || page > lastPage) {
