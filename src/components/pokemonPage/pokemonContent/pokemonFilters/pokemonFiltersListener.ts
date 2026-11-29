@@ -1,4 +1,5 @@
 import { state } from '../../../../state';
+import type { Category } from '../../../../types';
 
 export function onChange(filterName: string, value: string) {
   if (filterName === 'name') {
@@ -6,7 +7,6 @@ export function onChange(filterName: string, value: string) {
     return;
   }
 
-  console.log(value);
   const [key, pos] = filterName.split('-') as [string, 'min' | 'max'];
 
   if (pos !== 'min' && pos !== 'max') return;
@@ -50,4 +50,15 @@ export function onChange(filterName: string, value: string) {
       f.speed[pos] = n;
       break;
   }
+}
+
+export function onClick(type: Category) {
+  let filterTypes = state.filters.filterTypes;
+  if (filterTypes.includes(type)) {
+    filterTypes = filterTypes.filter((x) => x !== type);
+  } else {
+    filterTypes.push(type);
+  }
+  state.filters.filterTypes = filterTypes;
+  console.log(state.filters.filterTypes);
 }

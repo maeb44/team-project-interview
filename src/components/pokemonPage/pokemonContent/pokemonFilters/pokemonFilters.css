@@ -62,7 +62,7 @@
   }
 }
 
-.pokemon_filters__types_block .pokemon_array__type.is-active {
+.pokemon_array__type.is-active {
   opacity: 1;
   transform: scale(1.05);
   outline: 2px solid #fff;

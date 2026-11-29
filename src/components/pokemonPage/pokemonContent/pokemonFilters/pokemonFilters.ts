@@ -1,31 +1,8 @@
 import { state } from '../../../../state';
-import type { Category } from '../../../../types';
-import { updateUrl } from '../../../../utils/pagination/updateUrl';
-import { rebuildFooter } from '../../pokemonFooter/pokemonFooter';
-import { renderPokemon } from '../pokemonArrayDiv/pokemonArrayDiv';
+import { CATEGORIES, isCategory } from '../../../../types';
+import { rerenderPokemonPage } from '../../rerenderPokemonPage';
 import './pokemonFilters.css';
-import { onChange } from './pokemonFiltersListener';
-
-const types: Category[] = [
-  'grass',
-  'poison',
-  'fire',
-  'flying',
-  'water',
-  'bug',
-  'normal',
-  'electric',
-  'ground',
-  'fairy',
-  'fighting',
-  'psychic',
-  'rock',
-  'steel',
-  'ice',
-  'ghost',
-  'dragon',
-  'dark',
-];
+import { onChange, onClick } from './pokemonFiltersListener';
 
 export const pokemonFilters = (): HTMLDivElement => {
   const div = document.createElement('div');
@@ -92,16 +69,14 @@ export const pokemonFilters = (): HTMLDivElement => {
     </div>
 
     <div class="pokemon_filters__types_block">
-      ${types
-        .map((t) => {
-          const active = activeTypes.includes(t);
-          return `<button
+      ${CATEGORIES.map((t) => {
+        const active = activeTypes.includes(t);
+        return `<button
             type="button"
             class="pokemon_array__type pokemon_array__type--${t}${active ? ' is-active' : ''}"
             data-type="${t}"
           >${t}</button>`;
-        })
-        .join('')}
+      }).join('')}
     </div>
   `;
   div.addEventListener('input', (e) => {
@@ -118,10 +93,20 @@ export const pokemonFilters = (): HTMLDivElement => {
     if (name.includes('max') && value === '') {
       target.value = '1000';
     }
-    updateUrl(1);
     onChange(name, target.value);
-    renderPokemon();
-    rebuildFooter();
+    rerenderPokemonPage();
+  });
+  div.addEventListener('click', (e) => {
+    const target = e.target;
+    if (!(target instanceof HTMLButtonElement)) return;
+    const raw = target.dataset.type;
+    target.classList.toggle('is-active');
+    if (!raw) return;
+    if (!isCategory(raw)) return;
+
+    const type = raw;
+    onClick(type);
+    rerenderPokemonPage();
   });
   return div;
 };

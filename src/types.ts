@@ -42,22 +42,28 @@ type FavoritePokemon = {
   date: string;
 };
 
-export type Category =
-  | 'grass'
-  | 'poison'
-  | 'fire'
-  | 'flying'
-  | 'water'
-  | 'bug'
-  | 'normal'
-  | 'electric'
-  | 'ground'
-  | 'fairy'
-  | 'fighting'
-  | 'psychic'
-  | 'rock'
-  | 'steel'
-  | 'ice'
-  | 'ghost'
-  | 'dragon'
-  | 'dark';
+export const CATEGORIES = [
+  'grass',
+  'poison',
+  'fire',
+  'flying',
+  'water',
+  'bug',
+  'normal',
+  'electric',
+  'ground',
+  'fairy',
+  'fighting',
+  'psychic',
+  'rock',
+  'steel',
+  'ice',
+  'ghost',
+  'dragon',
+  'dark',
+] as const;
+
+export type Category = (typeof CATEGORIES)[number];
+
+export const isCategory = (v: unknown): v is Category =>
+  typeof v === 'string' && (CATEGORIES as readonly string[]).includes(v);
