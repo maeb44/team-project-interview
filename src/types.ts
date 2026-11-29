@@ -1,6 +1,7 @@
 export type State = {
   favorites: FavoritePokemon[];
   category: Category[];
+  filters: Filters;
 };
 
 export type Pokemon = {
