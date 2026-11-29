@@ -1,6 +1,7 @@
 export type State = {
   favorites: FavoritePokemon[];
   category: Category[];
+  filters: Filters;
 };
 
 export type Pokemon = {
@@ -9,17 +10,20 @@ export type Pokemon = {
   image: string;
   weight: number;
   height: number;
-  baseExperience: number;
-  types: Category[];
-  hp: number;
-  attack: number;
-  defense: number;
-  specialAttack: number;
-  specialDefense: number;
-  speed: number;
+  base_experience: number | null;
+  types: string[];
+  stats: {
+    HP: number;
+    Attack: number;
+    Defense: number;
+    'Special Attack': number;
+    'Special Defense': number;
+    Speed: number;
+  };
 };
 
 export type Filters = {
+  name: string;
   filterTypes: Category[];
   hp: minMax;
   attack: minMax;
@@ -28,7 +32,7 @@ export type Filters = {
   specDefense: minMax;
   speed: minMax;
 };
-type minMax = {
+export type minMax = {
   min: number;
   max: number;
 };
@@ -38,22 +42,28 @@ type FavoritePokemon = {
   date: string;
 };
 
-export type Category =
-  | 'grass'
-  | 'poison'
-  | 'fire'
-  | 'flying'
-  | 'water'
-  | 'bug'
-  | 'normal'
-  | 'electric'
-  | 'ground'
-  | 'fairy'
-  | 'fighting'
-  | 'psychic'
-  | 'rock'
-  | 'steel'
-  | 'ice'
-  | 'ghost'
-  | 'dragon'
-  | 'dark';
+export const CATEGORIES = [
+  'grass',
+  'poison',
+  'fire',
+  'flying',
+  'water',
+  'bug',
+  'normal',
+  'electric',
+  'ground',
+  'fairy',
+  'fighting',
+  'psychic',
+  'rock',
+  'steel',
+  'ice',
+  'ghost',
+  'dragon',
+  'dark',
+] as const;
+
+export type Category = (typeof CATEGORIES)[number];
+
+export const isCategory = (v: unknown): v is Category =>
+  typeof v === 'string' && (CATEGORIES as readonly string[]).includes(v);

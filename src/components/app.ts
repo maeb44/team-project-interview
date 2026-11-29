@@ -1,6 +1,5 @@
-import { limitInput } from './limitInput';
-import { pageInput } from './pageInput';
-import { pokemonArrayDiv, renderPokemon } from './pokemonArrayDiv';
+import { renderPokemon } from './pokemonPage/pokemonContent/pokemonArrayDiv/pokemonArrayDiv';
+import { pokemonPage } from './pokemonPage/pokemonPage';
 
 export const app = (): void => {
   const selector = '#app';
@@ -10,10 +9,8 @@ export const app = (): void => {
     return;
   }
 
-  div.appendChild(pokemonArrayDiv());
-  div.appendChild(limitInput());
-  div.appendChild(pageInput());
-  window.addEventListener('popstate', () => renderPokemon());
+  div.replaceChildren();
+  div.appendChild(pokemonPage());
 
   renderPokemon();
 };

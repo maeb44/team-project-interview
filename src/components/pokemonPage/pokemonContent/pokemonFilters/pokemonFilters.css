@@ -1,0 +1,70 @@
+.pokemon_filters {
+  overflow-y: scroll;
+  max-width: 370px;
+  border: 1px solid #06c;
+  border-radius: 8px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  -ms-overflow-style: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.pokemon_filters__range_block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pokemon_filters__range_block label {
+  width: 100%;
+  color: #06c;
+  font-weight: bold;
+  font-size: 20px;
+}
+
+.pokemon_filters__range_block > div {
+  display: flex;
+  width: 100%;
+  gap: 8px;
+}
+
+.pokemon_filters__range_block input {
+  border: 1px solid #06c;
+  padding: 8px;
+  width: 100%;
+  border-radius: 8px;
+}
+.pokemon_array__type {
+  display: flex;
+  flex-wrap: wrap;
+}
+.pokemon_filters__types_block {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pokemon_filters__types_block .pokemon_array__type {
+  cursor: pointer;
+  opacity: 0.5;
+  transition:
+    opacity 0.15s ease,
+    transform 0.15s ease;
+  &:hover {
+    opacity: 1;
+    transform: scale(1.05);
+    outline: 2px solid #040404;
+    box-shadow: 0 0 0 2px #06c;
+  }
+}
+
+.pokemon_array__type.is-active {
+  opacity: 1;
+  transform: scale(1.05);
+  outline: 2px solid #040404;
+  box-shadow: 0 0 0 2px #06c;
+}

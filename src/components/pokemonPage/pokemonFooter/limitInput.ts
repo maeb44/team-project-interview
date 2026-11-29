@@ -1,5 +1,5 @@
-import { updateUrl } from '../utils/pagination/updateUrl';
-import { renderPokemon } from './pokemonArrayDiv';
+import { updateUrl } from '../../../utils/pagination/updateUrl';
+import { app } from '../../app';
 
 export const limitInput = (): HTMLDivElement => {
   const inputId = 'limit';
@@ -18,11 +18,12 @@ export const limitInput = (): HTMLDivElement => {
   input.setAttribute('min', `${min}`);
   input.setAttribute('max', `${max}`);
   input.setAttribute('value', `${currentLimit}`);
+
   input.addEventListener('change', () => {
     const value = Number(input.value);
     if (value > max || value < min) return;
     updateUrl(undefined, value);
-    renderPokemon();
+    app();
   });
 
   const div = document.createElement('div');
