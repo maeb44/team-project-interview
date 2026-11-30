@@ -1,0 +1,146 @@
+.about {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.about__header {
+  text-align: center;
+}
+
+.about__title {
+  font-size: 32px;
+  font-weight: 800;
+  color: #06c;
+  margin: 0 0 8px;
+}
+
+.about__subtitle {
+  font-size: 18px;
+  color: #555;
+  margin: 0;
+}
+
+.about__section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.about__section-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: #333;
+  margin: 0;
+}
+
+.about__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.about__card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px;
+  border: 1px solid #06c;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #eef4ff 0%, #fff 60%);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.about__card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(6, 102, 204, 0.15);
+}
+
+.about__card--product {
+  border-width: 2px;
+  background: linear-gradient(135deg, #e6f0ff 0%, #fff 70%);
+}
+
+.about__card--product .about__card-icon {
+  font-size: 48px;
+  line-height: 1;
+}
+
+.about__card-icon {
+  font-size: 40px;
+  line-height: 1;
+}
+
+.about__card-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #06c;
+  margin: 0;
+  text-transform: capitalize;
+}
+
+.about__card-text {
+  font-size: 16px;
+  line-height: 1.5;
+  color: #444;
+  margin: 0;
+}
+
+.about__card-text a {
+  color: #06c;
+  text-decoration: underline;
+}
+
+.about__card-list {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 16px;
+  color: #444;
+  line-height: 1.6;
+}
+
+.about__card--member {
+  align-items: center;
+  text-align: center;
+}
+
+.about__avatar {
+  font-size: 48px;
+  line-height: 1;
+  width: 72px;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid #06c;
+  margin-bottom: 4px;
+}
+
+.about__role {
+  font-size: 16px;
+  font-weight: 600;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin: 0;
+}
+
+.about__link {
+  margin-top: 4px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #06c;
+  text-decoration: none;
+}
+
+.about__link:hover {
+  text-decoration: underline;
+}
