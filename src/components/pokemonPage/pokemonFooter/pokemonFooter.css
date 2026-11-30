@@ -11,3 +11,54 @@
   padding: 8px;
   border-radius: 8px;
 }
+
+.pokemon_footer__prev_button,
+.pokemon_footer__next_button {
+  width: 120px;
+  background-color: #06c;
+  border: 1px solid #06c;
+  color: white;
+  border-radius: 4px;
+  padding: 8px;
+}
+
+.pokemon_footer__prev_button:disabled,
+.pokemon_footer__next_button:disabled {
+  background-color: rgba(0, 102, 204, 0.404);
+  border-color: rgba(0, 102, 204, 0.404);
+}
+
+.pokemon_footer__page_status,
+.pokemon_footer__pokemon_count_status {
+  color: #06c;
+  font-weight: bold;
+}
+
+.pokemon_footer__max_page_status,
+.pokemon_footer__max_pokemon_count_status {
+  color: red;
+  font-weight: bold;
+}
+
+.pokemon_footer__limit_status,
+.pokemon_footer__max_pokemon_count_exists_status {
+  color: green;
+  font-weight: bold;
+}
+
+.pokemon_footer__status ul {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+}
+
+.pokemon_footer__status ul li {
+  list-style-type: none;
+  border: 1px dashed #06c;
+  border-radius: 8px;
+  padding: 8px;
+  margin: 0;
+}

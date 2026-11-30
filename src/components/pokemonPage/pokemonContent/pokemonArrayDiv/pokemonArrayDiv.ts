@@ -1,7 +1,7 @@
 import './pokemonArrayDiv.css';
 import pokemonArray from '../../../../data/pokemon.json';
 import { getLimit } from '../../pokemonFooter/limitInput';
-import { getPage } from '../../pokemonFooter/pageInput';
+import { getPage } from '../../pokemonFooter/getPage';
 import type { Pokemon } from '../../../../types';
 import { filterPokemon } from '../../../../utils/filterPokemon';
 import { state } from '../../../../state';
