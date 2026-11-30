@@ -85,7 +85,7 @@ export const pokemonFilters = (): HTMLDivElement => {
     const value = target.value.trim();
     const name = target.name;
 
-    target.value = String(+target.value);
+    if (name !== 'name') target.value = String(+target.value);
 
     if (name.includes('min') && value === '') {
       target.value = '0';
