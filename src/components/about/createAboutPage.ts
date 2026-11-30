@@ -10,7 +10,7 @@ type Member = {
 
 const MEMBERS: Member[] = [
   {
-    name: 'pavel Halanin',
+    name: 'Галанин Павел',
     role: 'Frontend Developer',
     bio: 'Сбор данных из PokeApi, рендер страницы Покемон, пагинация, фильтрация, тесты',
     avatar: '👨‍💻',
