@@ -1,88 +1,107 @@
 <!doctype html>
 <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pokedex</title>
+    <meta name="description" content="Pokedex" />
+    <meta name="keywords" content="Pokedex" />
 
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pokedex</title>
-  <meta name="description" content="Pokedex">
-  <meta name="keywords" content="Pokedex">
+    <!-- < < < < < < < < FAVICON -->
 
-  <!-- < < < < < < < < FAVICON -->
+    <!-- OG -->
+    <meta property="og:site_name" content="Pokedex" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="/team-project-interview/" />
+    <meta property="og:image" content="/team-project-interview/favicon_256.jpg" />
+    <meta property="og:title" content="Pokedex" />
+    <meta property="og:description" content="Pokedex" />
 
-  <!-- OG -->
-  <meta property="og:site_name" content="Pokedex">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="/team-project-interview/">
-  <meta property="og:image" content="/team-project-interview/favicon_256.jpg">
-  <meta property="og:title" content="Pokedex">
-  <meta property="og:description" content="Pokedex">
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary" />
+    <meta property="twitter:image" content="/team-project-interview/favicon_256.jpg" />
+    <meta property="twitter:title" content="Pokedex" />
+    <meta property="twitter:description" content="Pokedex" />
 
-  <!-- Twitter -->
-  <meta property="twitter:card" content="summary">
-  <meta property="twitter:image" content="/team-project-interview/favicon_256.jpg">
-  <meta property="twitter:title" content="Pokedex">
-  <meta property="twitter:description" content="Pokedex">
-
-  <!-- Google -->
-  <!-- Error on validator.w3.org -->
-  <!--
+    <!-- Google -->
+    <!-- Error on validator.w3.org -->
+    <!--
     <meta itemprop="name" content="Pokedex">
     <meta itemprop="description" content="Pokedex">
     <meta itemprop="image" content="/team-project-interview/favicon_256.jpg">
     -->
 
-  <!-- Facebook -->
-  <link rel="image_src" href="/team-project-interview/favicon_256.jpg">
+    <!-- Facebook -->
+    <link rel="image_src" href="/team-project-interview/favicon_256.jpg" />
 
-  <!-- Apple -->
-  <link rel="apple-touch-icon" sizes="57x57" href="/team-project-interview/favicon_57.png">
-  <link rel="apple-touch-icon" sizes="60x60" href="/team-project-interview/favicon_60.png">
-  <link rel="apple-touch-icon" sizes="72x72" href="/team-project-interview/favicon_72.png">
-  <link rel="apple-touch-icon" sizes="76x76" href="/team-project-interview/favicon_76.png">
-  <link rel="apple-touch-icon" sizes="114x114" href="/team-project-interview/favicon_114.png">
-  <link rel="apple-touch-icon" sizes="120x120" href="/team-project-interview/favicon_120.png">
-  <link rel="apple-touch-icon" sizes="144x144" href="/team-project-interview/favicon_144.png">
-  <link rel="apple-touch-icon" sizes="152x152" href="/team-project-interview/favicon_152.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/team-project-interview/favicon_180.png">
+    <!-- Apple -->
+    <link rel="apple-touch-icon" sizes="57x57" href="/team-project-interview/favicon_57.png" />
+    <link rel="apple-touch-icon" sizes="60x60" href="/team-project-interview/favicon_60.png" />
+    <link rel="apple-touch-icon" sizes="72x72" href="/team-project-interview/favicon_72.png" />
+    <link rel="apple-touch-icon" sizes="76x76" href="/team-project-interview/favicon_76.png" />
+    <link rel="apple-touch-icon" sizes="114x114" href="/team-project-interview/favicon_114.png" />
+    <link rel="apple-touch-icon" sizes="120x120" href="/team-project-interview/favicon_120.png" />
+    <link rel="apple-touch-icon" sizes="144x144" href="/team-project-interview/favicon_144.png" />
+    <link rel="apple-touch-icon" sizes="152x152" href="/team-project-interview/favicon_152.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/team-project-interview/favicon_180.png" />
 
-  <meta name="apple-mobile-web-app-title" content="Pokedex">
+    <meta name="apple-mobile-web-app-title" content="Pokedex" />
 
-  <link rel="apple-touch-icon-precomposed" href="/team-project-interview/favicon_152.png" sizes="152x152">
-  <link rel="apple-touch-icon-precomposed" href="/team-project-interview/favicon_120.png" sizes="120x120">
-  <link rel="apple-touch-icon-precomposed" href="/team-project-interview/favicon_76.png" sizes="76x76">
-  <link rel="apple-touch-icon-precomposed" href="/team-project-interview/favicon_57.png">
+    <link
+      rel="apple-touch-icon-precomposed"
+      href="/team-project-interview/favicon_152.png"
+      sizes="152x152"
+    />
+    <link
+      rel="apple-touch-icon-precomposed"
+      href="/team-project-interview/favicon_120.png"
+      sizes="120x120"
+    />
+    <link
+      rel="apple-touch-icon-precomposed"
+      href="/team-project-interview/favicon_76.png"
+      sizes="76x76"
+    />
+    <link rel="apple-touch-icon-precomposed" href="/team-project-interview/favicon_57.png" />
 
-  <!-- Safari -->
-  <link rel="mask-icon" href="/team-project-interview/favicon.svg" color="#5bbad5">
+    <!-- Safari -->
+    <link rel="mask-icon" href="/team-project-interview/favicon.svg" color="#5bbad5" />
 
-  <!--favicon-->
+    <!--favicon-->
 
-  <link rel="icon" type="image/png" sizes="192x192" href="/team-project-interview/favicon_192.png">
-  <link rel="icon" type="image/png" sizes="96x96" href="/team-project-interview/favicon_96.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="/team-project-interview/favicon_32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="/team-project-interview/favicon_16.png">
-  <link rel="icon" type="image/svg+xml" href="/team-project-interview/favicon.svg">
-  <link rel="shortcut icon" type="image/vnd.microsoft.icon" href="/team-project-interview/favicon.svg">
-  <meta name="application-name" content="Pokedex">
-  <link rel="icon" type="image/x-icon" href="/team-project-interview/favicon.ico">
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="192x192"
+      href="/team-project-interview/favicon_192.png"
+    />
+    <link rel="icon" type="image/png" sizes="96x96" href="/team-project-interview/favicon_96.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/team-project-interview/favicon_32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/team-project-interview/favicon_16.png" />
+    <link rel="icon" type="image/svg+xml" href="/team-project-interview/favicon.svg" />
+    <link
+      rel="shortcut icon"
+      type="image/vnd.microsoft.icon"
+      href="/team-project-interview/favicon.svg"
+    />
+    <meta name="application-name" content="Pokedex" />
+    <link rel="icon" type="image/x-icon" href="/team-project-interview/favicon.ico" />
 
-  <!-- PWA -->
-  <link rel="manifest" href="/team-project-interview/manifest.webmanifest">
-  <meta name="theme-color" content="#f8f9fa">
+    <!-- PWA -->
+    <link rel="manifest" href="/team-project-interview/manifest.webmanifest" />
+    <meta name="theme-color" content="#f8f9fa" />
 
-  <!-- Microsoft -->
-  <meta name="msapplication-config" content="/team-project-interview/ieconfig.xml">
-  <meta name="msapplication-TileColor" content="#2d89ef">
-  <meta name="msapplication-TileImage" content="/team-project-interview/favicon_144.png">
+    <!-- Microsoft -->
+    <meta name="msapplication-config" content="/team-project-interview/ieconfig.xml" />
+    <meta name="msapplication-TileColor" content="#2d89ef" />
+    <meta name="msapplication-TileImage" content="/team-project-interview/favicon_144.png" />
 
-  <!-- FAVICON > > > > > > > > -->
-  <script type="module" crossorigin src="/team-project-interview/assets/index-Dfb2h2d0.js"></script>
-  <link rel="stylesheet" crossorigin href="/team-project-interview/assets/index-B5pk0iN5.css">
-</head>
+    <!-- FAVICON > > > > > > > > -->
+    <script type="module" crossorigin src="./assets/index-BQFlM2uu.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BCmTAfCE.css">
+  </head>
 
-<body>
-  <div id="app"></div>
-</body>
-
+  <body>
+    <div id="app"></div>
+  </body>
 </html>
