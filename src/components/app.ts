@@ -13,6 +13,7 @@ export const app = (): void => {
   }
   const header = createHeader();
 
+  div.replaceChildren();
   div.appendChild(header);
   div.appendChild(pokemonPage());
   renderPokemon();

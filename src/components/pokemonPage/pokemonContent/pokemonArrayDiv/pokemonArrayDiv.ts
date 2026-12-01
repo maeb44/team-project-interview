@@ -5,6 +5,7 @@ import { getPage } from '../../pokemonFooter/getPage';
 import type { Pokemon } from '../../../../types';
 import { filterPokemon } from '../../../../utils/filterPokemon';
 import { state } from '../../../../state';
+import { rebuildFooter } from '../../pokemonFooter/pokemonFooter';
 
 export const pokemonArrayDiv = (): HTMLDivElement => {
   const div = document.createElement('div');
@@ -64,4 +65,6 @@ export const renderPokemon = (): void => {
 
     div.appendChild(pokemonElement);
   }
+
+  rebuildFooter();
 };
